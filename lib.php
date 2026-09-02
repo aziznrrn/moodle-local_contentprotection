@@ -1,8 +1,28 @@
 <?php
-// @package local_contentprotection
-// @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later.
+// This file is part of Moodle - https://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-defined('MOODLE_INTERNAL') || die();
+/**
+ * Plugin entry points and hook callbacks.
+ *
+ * @package    local_contentprotection
+ * @copyright  2026 aziznrrn
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+
 
 /**
  * Build the protection CSS + JS payload for <head> when the current request should be
@@ -49,12 +69,12 @@ function local_contentprotection_should_protect() {
     }
 
     $courseid = isset($PAGE->course->id) ? (int) $PAGE->course->id : SITEID;
-    // ponytail: context level is the reliable "real course page" signal; $PAGE->course can lag or
+    // Ponytail: context level is the reliable "real course page" signal; $PAGE->course can lag or
     // default to SITE on admin / site pages. System (admin), User (/my, profile) etc. are not course content.
     $ctxlevel = !empty($PAGE->context->contextlevel) ? (int) $PAGE->context->contextlevel : CONTEXT_SYSTEM;
     $incourse = ($ctxlevel === CONTEXT_COURSE || $ctxlevel === CONTEXT_MODULE) && $courseid !== SITEID;
 
-    // ponytail: every remaining mode is course-scoped. Site-wide pages (dashboard, profile,
+    // Ponytail: every remaining mode is course-scoped. Site-wide pages (dashboard, profile,
     // calendar, admin, front page) never get the payload.
     if (!$incourse) {
         return false;
@@ -83,7 +103,7 @@ function local_contentprotection_user_protected() {
 
     $cfg = get_config('local_contentprotection');
 
-    // ponytail: admin preview toggle. Lets admins test the protection without switching accounts.
+    // Ponytail: admin preview toggle. Lets admins test the protection without switching accounts.
     if (!empty($cfg->protectadmins) && is_siteadmin()) {
         return true;
     }
@@ -92,7 +112,7 @@ function local_contentprotection_user_protected() {
 
     if (!empty($protected)) {
         $contexts = [];
-        // $PAGE->context is a magic property (moodle_page has __get but no __isset), so
+        // The $PAGE->context property is magic (moodle_page has __get but no __isset), so
         // isset($PAGE->context) is always false. magic_get_context() already falls back to
         // system context when unset, so access it directly.
         $ctx = $PAGE->context;
@@ -120,7 +140,7 @@ function local_contentprotection_user_protected() {
     if (has_capability('moodle/site:config', $sysctx) || has_capability('moodle/course:update', $sysctx)) {
         return false;
     }
-    // magic_get_course() returns $SITE when unset, so ->id is always defined.
+    // Magic_get_course() returns $SITE when unset, so ->id is always defined.
     if ($PAGE->course->id != SITEID) {
         return !has_capability('moodle/course:update', \context_course::instance($PAGE->course->id));
     }

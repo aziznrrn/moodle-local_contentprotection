@@ -1,10 +1,30 @@
 <?php
-// @package local_contentprotection
-// @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later.
+// This file is part of Moodle - https://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
+/**
+ * Admin setting: searchable multi-select.
+ *
+ * @package    local_contentprotection
+ * @copyright  2026 aziznrrn
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
 
 namespace local_contentprotection;
 
-defined('MOODLE_INTERNAL') || die();
 
 /**
  * Searchable multi-select admin setting for picking courses or categories by name.
@@ -15,7 +35,6 @@ defined('MOODLE_INTERNAL') || die();
  * actually rendered/saved, not on every admin tree build.
  */
 class setting_searchmultiselect extends \admin_setting_configmultiselect {
-
     /** @var string 'course' or 'category'. */
     protected $listtype;
 
@@ -51,7 +70,7 @@ class setting_searchmultiselect extends \admin_setting_configmultiselect {
         $this->choices = [];
 
         if ($this->listtype === 'course') {
-            // ponytail: fetches every course id/fullname. Fine at Badiklat scale; on sites with tens
+            // Ponytail: fetches every course id/fullname. Fine at Badiklat scale; on sites with tens
             // of thousands of courses, switch to an AJAX course-selector form element.
             foreach (get_courses('all', 'c.fullname ASC', 'c.id, c.fullname, c.shortname') as $c) {
                 if ($c->id == SITEID) {
@@ -60,7 +79,7 @@ class setting_searchmultiselect extends \admin_setting_configmultiselect {
                 $this->choices[(int) $c->id] = format_string($c->fullname) . ' (' . format_string($c->shortname) . ')';
             }
         } else {
-            // ponytail: direct query on course_categories — avoids the deprecated/removed
+            // Ponytail: direct query on course_categories — avoids the deprecated/removed
             // core_course_category::make_categories_list() API in Moodle 4.5+.
             $cats = $DB->get_records('course_categories', null, 'sortorder ASC', 'id, name, path, depth');
             foreach ($cats as $cat) {
@@ -83,7 +102,12 @@ class setting_searchmultiselect extends \admin_setting_configmultiselect {
         if (!$this->load_choices() || empty($this->choices)) {
             // Nothing to pick yet: fall back to a plain text field of IDs.
             $value = is_array($data) ? implode(',', $data) : (string) $data;
-            $el = \html_writer::empty_tag('input', ['type' => 'text', 'name' => $this->get_full_name(), 'value' => $value, 'class' => 'form-control']);
+            $el = \html_writer::empty_tag('input', [
+                'type' => 'text',
+                'name' => $this->get_full_name(),
+                'value' => $value,
+                'class' => 'form-control',
+            ]);
             return \format_admin_setting($this, $this->visiblename, $el, $this->description, true, '', '', $query);
         }
 
@@ -124,7 +148,7 @@ class setting_searchmultiselect extends \admin_setting_configmultiselect {
             'style' => 'width:100%;',
         ]);
 
-        // ponytail: vanilla-JS option filter; no AMD dependency, deterministic in admin pages.
+        // Ponytail: vanilla-JS option filter; no AMD dependency, deterministic in admin pages.
         $js = '<script>(function(){var s=document.getElementById(' . json_encode($id) . '),'
             . 'q=document.getElementById(' . json_encode($searchid) . ');if(!s||!q){return;}'
             . 'q.addEventListener("input",function(){var t=q.value.toLowerCase();'

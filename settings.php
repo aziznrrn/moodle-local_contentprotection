@@ -1,11 +1,31 @@
 <?php
-// @package local_contentprotection
-// @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later.
+// This file is part of Moodle - https://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
+/**
+ * Plugin admin settings.
+ *
+ * @package    local_contentprotection
+ * @copyright  2026 aziznrrn
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
 
 defined('MOODLE_INTERNAL') || die();
 
 if ($hassiteconfig) {
-
     $settings = new admin_settingpage(
         'local_contentprotection',
         get_string('pluginname', 'local_contentprotection')
@@ -122,15 +142,30 @@ if ($hassiteconfig) {
         get_string('movingwatermark_desc', $comp),
         1
     ));
-    $settings->add(new admin_setting_configcheckbox("$comp/devtoolsdetect", get_string('devtoolsdetect', $comp), get_string('devtoolsdetect_desc', $comp), 1));
-    $settings->add(new admin_setting_configcheckbox("$comp/screenshotdetect", get_string('screenshotdetect', $comp), get_string('screenshotdetect_desc', $comp), 0));
+    $settings->add(new admin_setting_configcheckbox(
+        "$comp/devtoolsdetect",
+        get_string('devtoolsdetect', $comp),
+        get_string('devtoolsdetect_desc', $comp),
+        1
+    ));
+    $settings->add(new admin_setting_configcheckbox(
+        "$comp/screenshotdetect",
+        get_string('screenshotdetect', $comp),
+        get_string('screenshotdetect_desc', $comp),
+        0
+    ));
 
     // Watermark fields.
     $settings->add(new admin_setting_heading("$comp/watermarkheading", get_string('setting_watermark', $comp), ''));
     $settings->add(new admin_setting_configcheckbox("$comp/watermark_showname", get_string('watermark_showname', $comp), '', 1));
     $settings->add(new admin_setting_configcheckbox("$comp/watermark_showemail", get_string('watermark_showemail', $comp), '', 1));
     $settings->add(new admin_setting_configcheckbox("$comp/watermark_showip", get_string('watermark_showip', $comp), '', 0));
-    $settings->add(new admin_setting_configcheckbox("$comp/watermark_showdatetime", get_string('watermark_showdatetime', $comp), '', 1));
+    $settings->add(new admin_setting_configcheckbox(
+        "$comp/watermark_showdatetime",
+        get_string('watermark_showdatetime', $comp),
+        '',
+        1
+    ));
     $settings->add(new admin_setting_configtext(
         "$comp/watermark_interval",
         get_string('watermark_interval', $comp),
