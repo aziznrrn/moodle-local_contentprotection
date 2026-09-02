@@ -41,7 +41,7 @@ $confirm = optional_param('confirm', 0, PARAM_BOOL);
 $baseurl = new moodle_url('/local/contentprotection/report.php');
 
 if ($clear && $confirm && confirm_sesskey()) {
-    $DB->delete_records('contentprotection_logs');
+    $DB->delete_records('local_contentprotection_logs');
     \core\notification::success(get_string('clearlogsdone', $comp));
     redirect($baseurl);
 }
@@ -60,7 +60,7 @@ echo $OUTPUT->heading(get_string('logreport', $comp));
 $namefields = \core_user\fields::for_name()->get_sql('u', false, '', '', false)->selects;
 $useroptions = ['0' => get_string('allusers', $comp)];
 $users = $DB->get_records_sql("SELECT DISTINCT u.id, {$namefields}
-                                 FROM {contentprotection_logs} l
+                                 FROM {local_contentprotection_logs} l
                                  JOIN {user} u ON u.id = l.userid
                              ORDER BY u.lastname, u.firstname");
 foreach ($users as $u) {
@@ -92,7 +92,7 @@ $where = $select ? implode(' AND ', $select) : '1=1';
 
 $sql = "SELECT l.id, l.userid, l.courseid, l.eventtype, l.detail, l.ip, l.timecreated,
                {$namefields}, c.fullname AS coursename
-          FROM {contentprotection_logs} l
+          FROM {local_contentprotection_logs} l
           LEFT JOIN {user} u ON u.id = l.userid
           LEFT JOIN {course} c ON c.id = l.courseid
          WHERE $where

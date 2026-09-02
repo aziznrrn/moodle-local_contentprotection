@@ -29,7 +29,7 @@ namespace local_contentprotection\privacy;
 /**
  * ponytail: these are security/audit logs of content-protection violations. Treated as
  * legitimate-interest system logs, not personal data subject to export/erasure. If a data
- * subject requests erasure, delete rows from mdl_contentprotection_logs manually.
+ * subject requests erasure, delete rows from mdl_local_contentprotection_logs manually.
  */
 class provider implements \core_privacy\local\metadata\null_provider {
     /**

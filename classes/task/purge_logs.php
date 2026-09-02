@@ -52,7 +52,7 @@ class purge_logs extends \core\task\scheduled_task {
             return true;
         }
         $cutoff = time() - ($days * DAYSECS);
-        $DB->delete_records_select('contentprotection_logs', 'timecreated < :cutoff', ['cutoff' => $cutoff]);
+        $DB->delete_records_select('local_contentprotection_logs', 'timecreated < :cutoff', ['cutoff' => $cutoff]);
 
         return true;
     }

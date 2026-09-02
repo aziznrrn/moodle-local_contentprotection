@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <XMLDB PATH="local/contentprotection/db" VERSION="20260727" COMMENT="Content protection violation log.">
   <TABLES>
-    <TABLE NAME="contentprotection_logs" COMMENT="Percobaan pelanggaran proteksi konten.">
+    <TABLE NAME="local_contentprotection_logs" COMMENT="Percobaan pelanggaran proteksi konten.">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>

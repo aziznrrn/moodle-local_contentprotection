@@ -47,14 +47,14 @@ global $DB, $USER, $PAGE;
 // ponytail: O(1) per request via indexed lookup; sufficient at this traffic level.
 $since = time() - 10;
 $already = $DB->record_exists_select(
-    'contentprotection_logs',
+    'local_contentprotection_logs',
     'userid = :uid AND eventtype = :ev AND timecreated > :since',
     ['uid' => $USER->id, 'ev' => $eventtype, 'since' => $since]
 );
 
 if (!$already) {
     $courseid = isset($PAGE->course->id) ? (int) $PAGE->course->id : 0;
-    $DB->insert_record('contentprotection_logs', (object) [
+    $DB->insert_record('local_contentprotection_logs', (object) [
         'userid' => $USER->id,
         'courseid' => $courseid,
         'eventtype' => $eventtype,
