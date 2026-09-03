@@ -64,15 +64,18 @@ function local_contentprotection_should_protect() {
     $applymode = isset($cfg->applymode) ? $cfg->applymode : 'all';
 
     // SCORM-only mode: protect SCORM activities in any course (former "SCORM only" toggle).
+    // Note: empty($PAGE->cm) is always true (magic __get without __isset) - rely on isset() on the
+    // resolved property instead, which is false when there is no cm.
     if ($applymode === 'scorm') {
-        return !empty($PAGE->cm) && isset($PAGE->cm->modname) && $PAGE->cm->modname === 'scorm';
+        return isset($PAGE->cm->modname) && $PAGE->cm->modname === 'scorm';
     }
 
     $courseid = isset($PAGE->course->id) ? (int) $PAGE->course->id : SITEID;
     // Ponytail: context level is the reliable "real course page" signal; $PAGE->course can lag or
     // default to SITE on admin / site pages. System (admin), User (/my, profile) etc. are not course content.
     $ctxlevel = !empty($PAGE->context->contextlevel) ? (int) $PAGE->context->contextlevel : CONTEXT_SYSTEM;
-    $incourse = ($ctxlevel === CONTEXT_COURSE || $ctxlevel === CONTEXT_MODULE) && $courseid !== SITEID;
+    // SITEID is defined from the $SITE record and can be a string on some drivers; cast for the strict compare.
+    $incourse = ($ctxlevel === CONTEXT_COURSE || $ctxlevel === CONTEXT_MODULE) && $courseid !== (int) SITEID;
 
     // Ponytail: every remaining mode is course-scoped. Site-wide pages (dashboard, profile,
     // calendar, admin, front page) never get the payload.
@@ -108,7 +111,7 @@ function local_contentprotection_user_protected() {
         return true;
     }
 
-    $protected = local_contentprotection_parse_ids($cfg->protectedroles);
+    $protected = local_contentprotection_parse_ids($cfg->protectedroles ?? null);
 
     if (!empty($protected)) {
         $contexts = [];
@@ -293,8 +296,8 @@ function local_contentprotection_shortcuts($cfg) {
         return array_values($s);
     }
 
-    return array_values(array_filter(explode(',', $s), function ($v) {
-        return trim($v) !== '';
+    return array_values(array_filter(array_map('trim', explode(',', $s)), function ($v) {
+        return $v !== '';
     }));
 }
 
