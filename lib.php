@@ -316,6 +316,48 @@ function local_contentprotection_now() {
 }
 
 /**
+ * Record a protection violation attempt (server side of log_attempt.php).
+ * Throttled: ignores the same user+eventtype repeated within 10s.
+ *
+ * @param string $eventtype Violation type (e.g. copy, f12)
+ * @param string $detail Optional client detail text
+ * @return bool True when a new log row was inserted
+ */
+function local_contentprotection_record_attempt($eventtype, $detail = '') {
+    global $DB, $USER, $PAGE;
+
+    $cfg = get_config('local_contentprotection');
+    if (empty($cfg->enable) || empty($cfg->logenabled)) {
+        return false;
+    }
+
+    // Server-side throttle: ignore the same user+eventtype repeated within 10s.
+    // ponytail: O(1) per request via indexed lookup; sufficient at this traffic level.
+    $since = time() - 10;
+    $already = $DB->record_exists_select(
+        'local_contentprotection_logs',
+        'userid = :uid AND eventtype = :ev AND timecreated > :since',
+        ['uid' => $USER->id, 'ev' => $eventtype, 'since' => $since]
+    );
+    if ($already) {
+        return false;
+    }
+
+    $courseid = isset($PAGE->course->id) ? (int) $PAGE->course->id : 0;
+    $DB->insert_record('local_contentprotection_logs', (object) [
+        'userid' => $USER->id,
+        'courseid' => $courseid,
+        'eventtype' => $eventtype,
+        'detail' => $detail,
+        'ip' => getremoteaddr(),
+        'useragent' => \core_useragent::get_user_agent_string(),
+        'timecreated' => time(),
+    ]);
+
+    return true;
+}
+
+/**
  * Inline CSS for selection block, drag block, watermark overlay, blur and warning banner.
  *
  * @param object $cfg
