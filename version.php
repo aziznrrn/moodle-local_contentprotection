@@ -25,7 +25,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_contentprotection';
-$plugin->version = 2026090200;
+$plugin->version = 2026090300;
 $plugin->requires = 2024100100; // Moodle 4.5+.
 $plugin->release = 'v1.0.0';
 $plugin->maturity = MATURITY_STABLE;
