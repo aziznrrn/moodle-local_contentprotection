@@ -25,6 +25,14 @@ namespace local_contentprotection;
  */
 final class payload_test extends \advanced_testcase {
     /**
+     * Load the lib.php functions under test.
+     */
+    public static function setUpBeforeClass(): void {
+        require_once(__DIR__ . '/../lib.php');
+        parent::setUpBeforeClass();
+    }
+
+    /**
      * Set up a protected student on a course page so the payload can be built.
      *
      * @return array [course, user]

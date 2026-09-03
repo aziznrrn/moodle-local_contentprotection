@@ -25,6 +25,14 @@ namespace local_contentprotection;
  */
 final class protection_test extends \advanced_testcase {
     /**
+     * Load the lib.php functions under test.
+     */
+    public static function setUpBeforeClass(): void {
+        require_once(__DIR__ . '/../lib.php');
+        parent::setUpBeforeClass();
+    }
+
+    /**
      * Point the global $PAGE at a real course page.
      *
      * @param \stdClass $course

@@ -29,6 +29,14 @@ namespace local_contentprotection;
  */
 final class log_attempt_test extends \advanced_testcase {
     /**
+     * Load the lib.php functions under test.
+     */
+    public static function setUpBeforeClass(): void {
+        require_once(__DIR__ . '/../lib.php');
+        parent::setUpBeforeClass();
+    }
+
+    /**
      * Set up a logged-in user on a course page with logging enabled.
      *
      * @return array [course, user]

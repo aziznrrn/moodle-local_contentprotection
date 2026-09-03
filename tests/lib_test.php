@@ -25,6 +25,14 @@ namespace local_contentprotection;
  */
 final class lib_test extends \advanced_testcase {
     /**
+     * Load the lib.php functions under test.
+     */
+    public static function setUpBeforeClass(): void {
+        require_once(__DIR__ . '/../lib.php');
+        parent::setUpBeforeClass();
+    }
+
+    /**
      * Provides parse_ids inputs and expected id lists.
      *
      * @return array
