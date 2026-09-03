@@ -32,6 +32,28 @@ Protection is scoped by role (e.g. students only, leave teachers unaffected)
 and by where it applies: all courses, selected categories, selected courses, or
 SCORM activities only.
 
+## Screenshots
+
+All shots are from a live Moodle 5.2 course page with the plugin active.
+
+| | |
+| --- | --- |
+| ![Dynamic per-user watermark](docs/screenshots/watermark.png) | ![DevTools detected — warning banner](docs/screenshots/devtools-warning.png) |
+| **Dynamic per-user watermark** (name, email, date/time; repositions periodically) | **DevTools detected** — configurable response: warn (shown), blur, redirect or logout |
+| ![DevTools detected — page blurred](docs/screenshots/devtools-blur.png) | ![PrintScreen overlay warning](docs/screenshots/screenshot-warning.png) |
+| **DevTools detected — blur response** | **PrintScreen pressed** — full-screen warning overlay (experimental) |
+
+![Violation report](docs/screenshots/report.png)
+
+**Violation report** — who tried what, where and when (filterable by user and event).
+
+<details>
+<summary>Full settings page</summary>
+
+![Settings](docs/screenshots/settings.png)
+
+</details>
+
 ## Honest positioning
 
 This plugin is a **deterrent with an audit trail, not cryptographic
