@@ -26,6 +26,8 @@ define('AJAX_SCRIPT', true);
 
 require(__DIR__ . '/../../config.php');
 
+require_once(__DIR__ . '/lib.php');
+
 require_login();
 require_sesskey();
 
