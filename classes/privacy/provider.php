@@ -22,9 +22,7 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-
 namespace local_contentprotection\privacy;
-
 
 /**
  * ponytail: these are security/audit logs of content-protection violations. Treated as

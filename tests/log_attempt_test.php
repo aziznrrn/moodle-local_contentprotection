@@ -27,6 +27,7 @@ namespace local_contentprotection;
  * @copyright  2026 aziznrrn
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 final class log_attempt_test extends \advanced_testcase {
     /**
      * Load the lib.php functions under test.

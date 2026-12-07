@@ -22,8 +22,6 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-
-
 /**
  * Build the protection CSS + JS payload for <head> when the current request should be
  * protected. Invoked by the before_standard_head_html_generation hook (classes/hook/output.php).
